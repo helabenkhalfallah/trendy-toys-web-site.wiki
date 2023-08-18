@@ -10,3 +10,6 @@ It is the language most mastered by the development team, which will be benefici
 - to be more reactive in case of bugs or performance problems.
 - to avoid security breaches.
 - as well as the presence of a good global community.
+
+## Coding Style
+
