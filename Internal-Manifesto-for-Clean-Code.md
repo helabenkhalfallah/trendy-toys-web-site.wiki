@@ -68,3 +68,80 @@ In order to make the code secure, keep these strategies in mind:
 * The linter must be activated, set up properly, and used effectively.
 * Defensive programming is a technique that helps to write code that is more resistant to bugs and vulnerabilities.
 * Continually checking security issues is necessary.
+
+## Architecture Decision Records (ADRs)
+
+1. [ADR-001: Use Combined Architectural Patterns](#adr-001-use-combined-architectural-patterns)
+2. [ADR-002: Automate Project Setup and Management](#adr-002-automate-project-setup-and-management)
+
+---
+
+### ADR-001: Use Combined Architectural Patterns
+
+#### Status
+Accepted
+
+#### Context
+Our frontend application requires a robust architecture to handle complex UI requirements, ensure maintainability, and promote reusability. We aim to combine several architectural patterns to achieve these goals.
+
+#### Decision
+We will use a combination of Atomic Design, Unidirectional Architecture (Redux), Hexagonal Architecture (Ports and Adapters), Onion Architecture, and Feature-Sliced Design.
+
+#### Consequences
+- **Positive:**
+  - Promotes reusability and consistency through Atomic Design.
+  - Ensures predictable state management with Unidirectional Architecture (Redux).
+  - Decouples components and facilitates extensibility using Hexagonal Architecture.
+  - Defines clear boundaries and enhances maintainability with Onion Architecture.
+  - Organizes code by features, making it easier to manage and scale with Feature-Sliced Design.
+- **Negative:**
+  - Increases initial complexity and learning curve for new developers.
+  - May require additional tooling and automation to manage boilerplate code.
+  - Requires diligent adherence to architectural principles to avoid degradation.
+
+#### Options Considered
+1. **Traditional MVC:**
+   - **Pros:** Simpler to set up, widely understood.
+   - **Cons:** Less modular, harder to scale and maintain.
+2. **Single Architecture Pattern:**
+   - **Pros:** Simpler implementation.
+   - **Cons:** Lacks the flexibility and benefits of a combined approach.
+
+#### Rationale
+The combined approach was chosen to leverage the strengths of each pattern, providing a robust and scalable architecture that meets the complex needs of our frontend application.
+
+---
+
+### ADR-002: Automate Project Setup and Management
+
+#### Status
+Accepted
+
+#### Context
+Given the complexity of our chosen architecture, manually setting up and managing the project can be error-prone and time-consuming. Automation can help streamline these processes.
+
+#### Decision
+We will use automation tools, such as a custom CLI or existing tools like Redux Toolkit, to streamline project setup and management.
+
+#### Consequences
+- **Positive:**
+  - Reduces boilerplate code and repetitive tasks.
+  - Ensures consistency across the project.
+  - Accelerates development by providing predefined templates and configurations.
+- **Negative:**
+  - Initial setup of automation tools requires effort.
+  - Maintenance of custom automation scripts or tools may introduce overhead.
+
+#### Options Considered
+1. **Manual Setup:**
+   - **Pros:** Greater control over project configuration.
+   - **Cons:** Time-consuming, prone to errors, inconsistent setups.
+2. **Custom CLI:**
+   - **Pros:** Tailored to our specific needs, highly customizable.
+   - **Cons:** Requires development and maintenance effort.
+3. **Existing Tools (e.g., Redux Toolkit):**
+   - **Pros:** Well-supported, reduces initial setup effort.
+   - **Cons:** May not cover all specific requirements.
+
+#### Rationale
+Automation tools will help mitigate some trade-offs associated with our combined architecture by streamlining development processes, reducing boilerplate code, and ensuring consistency.
