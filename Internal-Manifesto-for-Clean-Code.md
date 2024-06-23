@@ -398,37 +398,164 @@ By following these conventions, we can maintain a consistent, readable, and main
 
 ***
 
-## W3C checklist
+## A11Y Checklist
 
-Writing semantic HTML means using HTML elements to structure content based on the meaning of each element, not its appearance.
+### Semantic HTML
+- Use semantic HTML elements (e.g., `<header>`, `<nav>`, `<main>`, `<footer>`, `<section>`, `<article>`) to structure your content meaningfully.
+- Use appropriate heading levels (`<h1>` to `<h6>`) and avoid skipping levels.
 
-### Examples of Non-Semantic Elements:
-- `<div>` and `<span>` - they do not provide any information about the content.
+### ARIA Roles and Attributes
+- Use ARIA roles and attributes to enhance accessibility where needed, but don't overuse them.
+- Ensure ARIA labels (`aria-label`, `aria-labelledby`, `aria-describedby`) provide meaningful information.
 
-### Examples of Semantic Elements:
-- `<form>`, `<table>`, and `<article>` - these clearly describe the content.
+### Keyboard Accessibility
+- Ensure all interactive elements (e.g., links, buttons, form controls) are accessible via keyboard.
+- Use logical tab order and manage focus with `tabindex` and JavaScript (e.g., `focus()`).
+
+### Form Accessibility
+- Use `<label>` elements for all form inputs and ensure they are properly associated using the `for` attribute.
+- Provide descriptive placeholders and ensure forms are navigable and usable with a keyboard.
+
+### Images
+- Provide alternative text (`alt` attribute) for all images.
+- Use descriptive text that conveys the purpose or content of the image.
+
+### Color Contrast
+- Ensure sufficient color contrast between text and background (use tools like the WebAIM Contrast Checker).
+- Avoid using color as the sole means of conveying information.
+
+### Text Resizing
+- Ensure text can be resized up to 200% without loss of content or functionality.
+- Use relative units (e.g., `em`, `rem`) for font sizes.
+
+### Media Accessibility
+- Provide captions and transcripts for all video and audio content.
+- Ensure media controls are keyboard accessible.
+
+### Link Text
+- Use descriptive link text that makes sense out of context (avoid "click here" or "read more").
+- Ensure links are distinguishable (e.g., underline or different color).
+
+### Headings and Landmarks
+- Use headings (`<h1>` to `<h6>`) to create a clear structure and hierarchy.
+- Use landmarks (e.g., `<header>`, `<nav>`, `<main>`, `<footer>`) to help users navigate your content.
+
+### Focus Management
+- Ensure a visible focus indicator is present for all interactive elements.
+- Manage focus order and ensure focus moves to new content dynamically added to the page.
+
+### Error Messages
+- Provide clear and specific error messages for form validation.
+- Ensure error messages are programmatically associated with the corresponding form fields.
+
+### ARIA Live Regions
+- Use ARIA live regions (e.g., `aria-live="polite"`) to announce dynamic content updates.
+- Ensure important updates are conveyed to assistive technologies.
+
+### Skip Navigation Links
+- Provide a "skip to content" link at the top of your pages to allow users to bypass repetitive navigation.
+
+### Test with Assistive Technologies
+- Regularly test your site with screen readers (e.g., NVDA, JAWS, VoiceOver).
+- Use automated accessibility testing tools (e.g., Axe, Lighthouse) to identify and fix issues.
+
+### Responsive Design
+- Ensure your site is fully responsive and works on various screen sizes and orientations.
+- Use media queries to adapt layouts for different devices.
+
+### Keyboard Shortcuts
+- Implement and document keyboard shortcuts for common actions if applicable.
+- Ensure shortcuts do not conflict with existing browser or assistive technology shortcuts.
+
+### Language Attributes
+- Specify the primary language of your page using the `lang` attribute on the `<html>` element.
+- Use the `lang` attribute to identify any changes in language within the page content.
+
+### Accessible Documentation
+- Provide clear and accessible documentation for any custom components or widgets.
+- Ensure users understand how to use interactive elements and provide examples where necessary.
+
+### Continuous Monitoring
+- Regularly audit your website for accessibility issues.
+- Stay updated with the latest accessibility standards and best practices.
+
+***
+
+## W3C Compliance Checklist
+
+### Doctype Declaration
+- Ensure your HTML document begins with a proper doctype declaration: `<!DOCTYPE html>`.
+
+### HTML Structure
+- Use the correct HTML structure, including `<html>`, `<head>`, and `<body>` tags.
+
+### Character Encoding
+- Specify the character encoding for your document: `<meta charset="UTF-8">`.
+
+### Title Element
+- Ensure each page has a unique and descriptive `<title>` element.
+
+### Meta Description
+- Provide a meta description for search engines: `<meta name="description" content="Your page description here">`.
+
+### Responsive Design
+- Use the viewport meta tag to ensure your site is mobile-friendly: `<meta name="viewport" content="width=device-width, initial-scale=1.0">`.
+
+### Semantic HTML
+- Use semantic HTML elements to structure your content meaningfully, such as `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, and `<footer>`.
 
 ### Headings
-Headings should not be used to reduce or increase the font size of text; each level has a well-defined semantic role.
+- Use headings (`<h1>` to `<h6>`) to create a logical document structure. Avoid skipping heading levels.
 
-Elements `<h1>` to `<h4>` represent different heading levels in a document: `<h1>` is the most important and `<h4>` is the least important.
+### Images
+- Provide alternative text for all images using the `alt` attribute.
 
-It is recommended to avoid skipping heading levels: always start with `<h1>`, then `<h2>`, and so on. It is also recommended to have only one `<h1>` title on a page.
+### Links
+- Use descriptive link text that makes sense out of context.
 
-People using screen readers often navigate by heading levels to quickly determine the content of the page. Therefore, it is important not to skip a heading level.
+### Forms
+- Use `<label>` elements for form controls and associate them correctly with the `for` attribute.
 
-Check the heading hierarchy using the HeadingMaps extension (available in Envinstall).
+### Tables
+- Use `<table>`, `<thead>`, `<tbody>`, and `<tfoot>` elements for tabular data. Provide `<th>` elements for headers.
 
-### Appropriate HTML5 Elements
+### Accessible Forms
+- Ensure forms are accessible by using the correct input types and attributes, such as `<input type="email">`.
 
-* Use appropriate HTML5 elements such as `<section>` and `<article>` to define sections and self-contained content.
-* Use the `<nav>` element to wrap navigation links.
-* Use `<header>` for introductory content or navigational links.
-* Use `<footer>` for footer content, such as contact information, links, or copyrights.
-* Use the `<main>` element to encapsulate the primary content of your webpage.
-* Use the `<form>` element for forms and ensure each input has a corresponding `<label>`.
-* Use `<ul>` for unordered lists and `<ol>` for ordered lists.
-* Use the `<figure>` element to encapsulate images with captions.
+### Scripts and Styles
+- Include external scripts and stylesheets using `<link>` for CSS and `<script>` for JavaScript, placed appropriately.
 
-Enhance accessibility using ARIA roles and attributes where appropriate.
+### ARIA Roles and Attributes
+- Use ARIA roles and attributes to improve accessibility where necessary, like `role="navigation"`.
 
+### Valid HTML
+- Ensure your HTML is valid by using a validator such as the W3C Markup Validation Service.
+
+### CSS Best Practices
+- Use external stylesheets for CSS and avoid inline styles.
+
+### JavaScript Best Practices
+- Use unobtrusive JavaScript and ensure it doesn’t block rendering by placing `<script>` tags at the end of the document or using the `defer` attribute.
+
+### Keyboard Navigation
+- Ensure your site is navigable using a keyboard, with proper focus management and visible focus indicators.
+
+### ARIA Live Regions
+- Use ARIA live regions (`aria-live="polite"`) to announce dynamic content updates to screen readers.
+
+### Contrast and Color
+- Ensure sufficient contrast between text and background. Use tools to check color contrast ratios.
+
+### Multimedia
+- Provide captions and transcripts for audio and video content. Ensure media controls are accessible.
+
+### HTML5 and CSS3
+- Use HTML5 and CSS3 features where appropriate and ensure graceful degradation for older browsers.
+
+### Favicon
+- Include a favicon for your site using `<link rel="icon" href="favicon.ico" type="image/x-icon">`.
+
+### Performance Optimization
+- Minimize HTTP requests, use minified CSS and JavaScript files, and enable compression on the server.
+
+By following these checklists, we can ensure that our web application is both accessible to all users and compliant with web standards, improving its overall quality and user experience.
