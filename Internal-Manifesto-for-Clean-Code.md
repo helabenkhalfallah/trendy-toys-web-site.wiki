@@ -421,21 +421,14 @@ Check the heading hierarchy using the HeadingMaps extension (available in Envins
 
 ### Appropriate HTML5 Elements
 
-Use appropriate HTML5 elements such as `<section>` and `<article>` to define sections and self-contained content.
-
-Use the `<nav>` element to wrap navigation links.
-
-Use `<header>` for introductory content or navigational links.
-
-Use `<footer>` for footer content, such as contact information, links, or copyrights.
-
-Use the `<main>` element to encapsulate the primary content of your webpage.
-
-Use the `<form>` element for forms and ensure each input has a corresponding `<label>`.
-
-Use `<ul>` for unordered lists and `<ol>` for ordered lists.
-
-Use the `<figure>` element to encapsulate images with captions.
+* Use appropriate HTML5 elements such as `<section>` and `<article>` to define sections and self-contained content.
+* Use the `<nav>` element to wrap navigation links.
+* Use `<header>` for introductory content or navigational links.
+* Use `<footer>` for footer content, such as contact information, links, or copyrights.
+* Use the `<main>` element to encapsulate the primary content of your webpage.
+* Use the `<form>` element for forms and ensure each input has a corresponding `<label>`.
+* Use `<ul>` for unordered lists and `<ol>` for ordered lists.
+* Use the `<figure>` element to encapsulate images with captions.
 
 Enhance accessibility using ARIA roles and attributes where appropriate.
 
