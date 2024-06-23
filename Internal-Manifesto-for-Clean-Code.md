@@ -357,6 +357,8 @@ To maintain a clean and organized structure in our code, follow this import orde
 
 By following these conventions, we can maintain a consistent, readable, and maintainable codebase across your JavaScript, TypeScript, and React projects.
 
+***
+
 ## React Development Checklist
 
 ### Architectural Guidelines
@@ -393,3 +395,47 @@ By following these conventions, we can maintain a consistent, readable, and main
 
 ### Timers and Event Listeners
 - **Use Effect Cleanup**: Place `setTimeout`, `setInterval`, and `addEventListener` inside `useEffect` and ensure cleanup is performed.
+
+***
+
+## W3C checklist
+
+Writing semantic HTML means using HTML elements to structure content based on the meaning of each element, not its appearance.
+
+### Examples of Non-Semantic Elements:
+- `<div>` and `<span>` - they do not provide any information about the content.
+
+### Examples of Semantic Elements:
+- `<form>`, `<table>`, and `<article>` - these clearly describe the content.
+
+### Headings
+Headings should not be used to reduce or increase the font size of text; each level has a well-defined semantic role.
+
+Elements `<h1>` to `<h4>` represent different heading levels in a document: `<h1>` is the most important and `<h4>` is the least important.
+
+It is recommended to avoid skipping heading levels: always start with `<h1>`, then `<h2>`, and so on. It is also recommended to have only one `<h1>` title on a page.
+
+People using screen readers often navigate by heading levels to quickly determine the content of the page. Therefore, it is important not to skip a heading level.
+
+Check the heading hierarchy using the HeadingMaps extension (available in Envinstall).
+
+### Appropriate HTML5 Elements
+
+Use appropriate HTML5 elements such as `<section>` and `<article>` to define sections and self-contained content.
+
+Use the `<nav>` element to wrap navigation links.
+
+Use `<header>` for introductory content or navigational links.
+
+Use `<footer>` for footer content, such as contact information, links, or copyrights.
+
+Use the `<main>` element to encapsulate the primary content of your webpage.
+
+Use the `<form>` element for forms and ensure each input has a corresponding `<label>`.
+
+Use `<ul>` for unordered lists and `<ol>` for ordered lists.
+
+Use the `<figure>` element to encapsulate images with captions.
+
+Enhance accessibility using ARIA roles and attributes where appropriate.
+
