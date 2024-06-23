@@ -507,55 +507,24 @@ By following these conventions, we can maintain a consistent, readable, and main
 ### Headings
 - Use headings (`<h1>` to `<h6>`) to create a logical document structure. Avoid skipping heading levels.
 
-### Images
-- Provide alternative text for all images using the `alt` attribute.
+### Sections and Articles
+- Use `<section>` to define sections in your document. Each section should be thematically grouped.
+- Use `<article>` for self-contained content that can be independently distributed or reused (e.g., blog posts, news articles).
 
-### Links
-- Use descriptive link text that makes sense out of context.
-
-### Forms
-- Use `<label>` elements for form controls and associate them correctly with the `for` attribute.
+### Lists
+- Use `<ul>` for unordered lists and `<ol>` for ordered lists.
+- Ensure list items (`<li>`) are used correctly within the list elements.
 
 ### Tables
 - Use `<table>`, `<thead>`, `<tbody>`, and `<tfoot>` elements for tabular data. Provide `<th>` elements for headers.
 
-### Accessible Forms
-- Ensure forms are accessible by using the correct input types and attributes, such as `<input type="email">`.
-
 ### Scripts and Styles
 - Include external scripts and stylesheets using `<link>` for CSS and `<script>` for JavaScript, placed appropriately.
-
-### ARIA Roles and Attributes
-- Use ARIA roles and attributes to improve accessibility where necessary, like `role="navigation"`.
-
-### Valid HTML
-- Ensure your HTML is valid by using a validator such as the W3C Markup Validation Service.
 
 ### CSS Best Practices
 - Use external stylesheets for CSS and avoid inline styles.
 
-### JavaScript Best Practices
-- Use unobtrusive JavaScript and ensure it doesn’t block rendering by placing `<script>` tags at the end of the document or using the `defer` attribute.
-
-### Keyboard Navigation
-- Ensure your site is navigable using a keyboard, with proper focus management and visible focus indicators.
-
-### ARIA Live Regions
-- Use ARIA live regions (`aria-live="polite"`) to announce dynamic content updates to screen readers.
-
-### Contrast and Color
-- Ensure sufficient contrast between text and background. Use tools to check color contrast ratios.
-
-### Multimedia
-- Provide captions and transcripts for audio and video content. Ensure media controls are accessible.
-
-### HTML5 and CSS3
-- Use HTML5 and CSS3 features where appropriate and ensure graceful degradation for older browsers.
-
-### Favicon
-- Include a favicon for your site using `<link rel="icon" href="favicon.ico" type="image/x-icon">`.
-
-### Performance Optimization
-- Minimize HTTP requests, use minified CSS and JavaScript files, and enable compression on the server.
+### Valid HTML
+- Ensure your HTML is valid by using a validator such as the W3C Markup Validation Service.
 
 By following these checklists, we can ensure that our web application is both accessible to all users and compliant with web standards, improving its overall quality and user experience.
