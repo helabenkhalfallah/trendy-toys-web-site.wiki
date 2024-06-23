@@ -356,3 +356,40 @@ To maintain a clean and organized structure in our code, follow this import orde
    ```
 
 By following these conventions, we can maintain a consistent, readable, and maintainable codebase across your JavaScript, TypeScript, and React projects.
+
+# React Development Checklist
+
+## Architectural Guidelines
+- **Use Atomic Design**: Decompose UI into small, focused, and reusable components following Atomic Design principles.
+- **Respect Recommended Architecture**: Adhere to the project's architecture guidelines for consistency and maintainability.
+
+## Best Practices
+- **Follow Naming Conventions**: Ensure consistent naming for components, variables, and files.
+- **Follow Recommended Import Order**: Standard libraries, third-party libraries, alias imports, absolute imports, and relative imports.
+- **Verify Tool Installation**: Ensure all essential tools (eslint, prettier, jest, etc.) are installed and configured correctly.
+- **Prefer Functional Components**: Use functional components instead of class components for simplicity and readability.
+- **Maximize Stateless Components**: Use state sparingly and prefer stateless components whenever possible.
+- **Pure Components**: Ensure components are pure, with props as read-only and side effects handled outside the component.
+- **Side Effects**: Move all code with side effects (e.g., Ajax calls) out of render methods.
+
+## Performance Optimization
+- **State Localization**: Prefer good design and localize states over default use of `useMemo` or `memo`.
+- **Memoize Functions**: Use `useCallback` to memoize functions and avoid unnecessary re-renders.
+- **Lazy Loading**: Implement lazy routes and lazy loading for conditional and heavy components to improve performance.
+- **Avoid Prop-Drilling**: Use context or state management libraries to avoid prop-drilling.
+
+## DOM and Security
+- **Avoid Imperative DOM API**: Do not use imperative DOM APIs; if needed, use `useRef`.
+- **Sanitize Dynamic HTML**: Purify dynamic HTML strings when using `dangerouslySetInnerHTML`.
+- **Avoid Deprecated Methods**: Do not use deprecated React methods. Always use the latest recommended approaches.
+
+## Testing and Debugging
+- **Component Testing**: Write UI tests, W3C validation tests, and accessibility (a11y) tests for each component.
+- **Use DevTools**: Leverage React DevTools for debugging and performance profiling.
+- **Error Boundaries**: Set up error boundaries to gracefully handle component errors and display fallback UI.
+
+## Code Reusability
+- **HOC or Hooks**: Use Higher-Order Components (HOC) or hooks to reuse common logic.
+
+## Timers and Event Listeners
+- **Use Effect Cleanup**: Place `setTimeout`, `setInterval`, and `addEventListener` inside `useEffect` and ensure cleanup is performed.
