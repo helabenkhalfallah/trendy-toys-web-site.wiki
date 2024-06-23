@@ -567,3 +567,46 @@ By following these checklists, we can ensure that our web application is both ac
 
 By following this checklist, we can optimize the performance of our React web application, making it faster and more efficient for users.
 
+***
+
+## Security Checklist for React Applications
+
+By default, React prevents data from being treated as code (data-binding in React is performed safely). For example, it does not allow the execution of dynamic HTML code (the HTML code will be displayed as a string), helping us avoid Cross-Site Scripting (XSS) issues. However, certain practices can lead to dangerous XSS vulnerabilities:
+
+- Using `dangerouslySetInnerHTML`.
+- Using `innerHtml` or `outerHtml`.
+- Using risky external URLs.
+
+Before delivering the code, it is highly recommended to verify this minimal checklist:
+
+- The use of these React capabilities is prohibited: `findDOMNode`, `createElement`, `createFactory`, and `cloneElement`.
+- The use of `innerHtml`, `outerHtml`, `write`, or `writeln` is prohibited and can be replaced with `innerText`.
+- The use of `<script>`, `<iframe>`, `<object>`, or `<embed>` should be handled with caution.
+- React capabilities `useRef` and `createRef` should not be used with `innerHtml` or `outerHtml`.
+- The HTML string provided to `dangerouslySetInnerHTML` must be mandatorily purified using [DOMPurify](https://www.npmjs.com/package/dompurify) (e.g., `DOMPurify.sanitize(htmlData)`).
+- The use of `dangerouslySetInnerHTML` should be minimal and limited to data received from the backend to avoid security issues.
+- URLs and links (`href` or `src`) must be mandatorily sanitized. [Example of a URL sanitizer](https://github.com/angular/angular/blob/main/packages/core/src/sanitization/url_sanitizer.ts#L39).
+- The use of `javascript:` or `data:` is prohibited. Example: `<a href="javascript: alert(1)">`.
+- The use of `JSON.stringify` should be done with caution to avoid dynamic vulnerability injection.
+- Verification and securing of input fields (`input`, `textarea`, etc.) is very important, especially if the information entered will be sent to the backend.
+- The use of LocalStorage, Session, and Cookie should be with caution (no data, sensitive or not, should be saved in the Frontend without the client's consent).
+- It is prohibited to leave or store sensitive data (even mocks) in the Frontend or to log sensitive data in the console.
+- Is the code defensive (thinking of the worst-case scenario: null, undefined, wrong type, etc.)?
+- It is highly recommended to limit the use of external and internal `npm` modules to those recommended by the Core team. Ask for the Core team's advice if you wish to use a new module.
+- It is highly recommended to follow updates made on the Frontend core to avoid obsolescence and vulnerability risks.
+- Do not rely solely on the Frontend for everything: Security, Business Rules, Rendering, Performance, etc. (it is easy to bypass the Frontend with a simple "inspect" or "spy" on requests).
+
+For further reading and resources on web security, refer to:
+- [OWASP Top 10 Web Application Security Risks](https://owasp.org/www-project-top-ten/)
+- [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#html-sanitization)
+- [Pragmatic Web Security / Articles](https://pragmaticwebsecurity.com/articles)
+- [Pragmatic Web Security / Conferences](https://pragmaticwebsecurity.com/talks)
+- [Avoiding XSS in React applications](https://pragmaticwebsecurity.com/files/cheatsheets/reactxss.pdf)
+- [Secure data storage in the browser](https://pragmaticwebsecurity.com/files/cheatsheets/browsersecrets.pdf)
+- [deepscan Rules](https://deepscan.io/rules/)
+- [bearer Rules](https://docs.bearer.com/reference/rules/?lang-jsts=javascript)
+- [CWE Top 25 Most Dangerous Software Weaknesses](https://cwe.mitre.org/top25/archive/2023/2023_top25_list.html)
+
+Additionally, recommended books:
+- [Security for Web Developers: Using JavaScript, HTML, and CSS](https://www.amazon.com/Security-Web-Developers-Using-JavaScript/dp/1491928646)
+- [Web Application Security: Exploitation and Countermeasures for Modern Web Applications](https://www.amazon.com/Web-Application-Security-Exploitation-Countermeasures/dp/1492053112)
