@@ -1,32 +1,30 @@
 # Trendy Toys Internal Manifesto for Clean Code
 
-## Development language : JavaScript
+## Development Language: JavaScript
 
-The "Trendy Toys" website is developed using JavaScript.
+The "Trendy Toys" website is developed using JavaScript. It is the language most mastered by the development team, which will be beneficial:
+- To master the source code.
+- To master the evolution of the source code base.
+- To be more reactive in case of bugs or performance problems.
+- To avoid security breaches.
+- As well as the presence of a good global community.
 
-It is the language most mastered by the development team, which will be beneficial :
-- to master the source code.
-- to master the evolution of the source code base.
-- to be more reactive in case of bugs or performance problems.
-- to avoid security breaches.
-- as well as the presence of a good global community.
-
-## Programming paradigms : Using functional programming
+## Programming Paradigms: Using Functional Programming
 
 * Functional programming is a declarative approach that is easy to comprehend. This enhances the application's readability and reduces the code's complexity.
 * Functional programming uses functions as building blocks and a unit of work. The code's modularity and reusability are enhanced by using higher-order functions, composition, pipe, and chaining.
 * Pure functions ensure that the code is testable and maintainable without any risk of modifying (mutating) or breaking the global state (no shared state).
 * By using functors, we can safely chain functions that can be applied to any type of value without any mutation or side effects.
 
-## UI pages and components : React JS
+## UI Pages and Components: React JS
 
 * React has excelled in managing displays with a pure, deterministic, and high-performance approach.
 * It outlines simple and declarative ways of doing things like hooks, HOC, lazy, and Suspense to improve code readability and execution performance.
 
-## Asynchronous code : Generators with async / await
+## Asynchronous Code: Generators with Async/Await
 
 * Generators are functions that generate sequences of values, not all at once, but per request (next()).
-* Unlike standard functions, generators can suspend and resume their execution. 
+* Unlike standard functions, generators can suspend and resume their execution.
 * After a generator has generated a value, it suspends its execution without blocking the main thread and patiently waits for the next request.
 * We can combine generators and promises or async/await to deal with asynchronous tasks with the simplicity of synchronous code.
 
@@ -34,7 +32,7 @@ It is the language most mastered by the development team, which will be benefici
 
 SAGE(S) refers to Semantic, Accessible, Green, Easy, and Secure.
 
-Semantic HTML structures content based on its meaning, not just its appearance. This leads to a cleaner, understandable, and maintainable code. 
+Semantic HTML structures content based on its meaning, not just its appearance. This leads to cleaner, understandable, and maintainable code. 
 
 Then, it makes it easier for search engines and assistive devices (Web accessibility tools) to understand the content of a webpage. Several models, including the Document Object Model (DOM), CSS Object Model (CSSOM), and the Accessibility Object Model (AOM), are created by the browser as it processes content. Assistive devices such as screen readers leverage the AOM to understand and interpret content. An AOM that is semantically rich can make a webpage more accessible than one that is confusing.
 
@@ -58,7 +56,7 @@ In order to make the code KISS-friendly, keep these strategies in mind:
 * Reusability (DRY: Don't Repeat Yourself).
 
 In order to make the code secure, keep these strategies in mind:
-* Accessing the DOM with React is a bad practice, regardless of the API used: dangerously SetInnerHTML , React.creatElement, useRef, createRef or findDOMNode.
+* Accessing the DOM with React is a bad practice, regardless of the API used: dangerously SetInnerHTML, React.createElement, useRef, createRef, or findDOMNode.
 * If using 'dangerouslySetInnerHTML' is the only option, it is imperative to sanitize the HTML string with DOMPurify.
 * Sanitizing each URL used is a requirement.
 * Validating input is required for data from all potentially unreliable sources, including frontend, backend, and even partners and suppliers.
