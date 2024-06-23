@@ -1,0 +1,1 @@
+![DALLE_2024-06-23_17 31 44_-_A_vibrant_and_playful_footer_image_designed_for_Trendy_Toys _The_image_should_include_colorful_toy_elements_such_as_building_blocks_teddy_bears_to_with_bgc](https://github.com/helabenkhalfallah/trendy-toys-web-site/assets/1331451/c51451c8-7d01-48bd-84eb-37ac1e676c9f)
