@@ -468,7 +468,7 @@ For more information, this documentation could be helpful:
 - [MDN Element Technical Summary](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#technical_summary).
 - [HTML Element Specification](https://html.spec.whatwg.org/multipage/input.html#the-input-element).
 
-![HTML_element_content_categories](https://upload.wikimedia.org/wikipedia/commons/9/93/HTML_element_content_categories.png)
+<img width="440" alt="image" src="https://upload.wikimedia.org/wikipedia/commons/9/93/HTML_element_content_categories.png">
 
 ### Headings
 - Use headings (`<h1>` to `<h6>`) to create a logical document structure. Avoid skipping heading levels.
