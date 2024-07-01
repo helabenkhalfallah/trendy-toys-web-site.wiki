@@ -522,7 +522,7 @@ For more information, this documentation could be helpful:
 For more information, this documentation could be helpful:
 - [MDN Section](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section).
 - [MDN Article](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article).
-- [HTML Element Flow Chart](https://i.sstatic.net/8Ruyj.png)
+- [HTML Element Flow Chart](https://i.sstatic.net/8Ruyj.png).
 
 ### Lists
 - Use `<ul>` for unordered lists and `<ol>` for ordered lists.
