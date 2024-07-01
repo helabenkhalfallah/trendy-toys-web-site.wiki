@@ -460,15 +460,20 @@ More information can be found [here](https://overreacted.io/react-as-a-ui-runtim
 - Use the viewport meta tag to ensure the site is mobile-friendly: `<meta name="viewport" content="width=device-width, initial-scale=1.0">`.
 
 ### Semantic HTML
+
+- Each element in HTML falls into zero or more categories that group elements with similar characteristics together. These categories are important for understanding what constitutes valid markup in HTML: 
+
+<img width="800" alt="image" src="https://upload.wikimedia.org/wikipedia/commons/9/93/HTML_element_content_categories.png">
+
 - Use semantic HTML elements to structure the content meaningfully, such as `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, and `<footer>`.
 
-<img width="440" alt="image" src="https://github.com/helabenkhalfallah/trendy-toys-web-site/assets/1331451/a962ce62-ae05-4b2b-88c7-3d16c51ea2fb">
+<img width="400" alt="image" src="https://github.com/helabenkhalfallah/trendy-toys-web-site/assets/1331451/a962ce62-ae05-4b2b-88c7-3d16c51ea2fb">
 
-For more information, this documentation could be helpful:
+<img width="400" alt="image" src="https://github.com/helabenkhalfallah/trendy-toys-web-site/assets/1331451/4c5d940b-3dee-4cb4-a330-847e7920e63a">
+
+When you have doubts, you can refer to MDN or HTML specification documentation:
 - [MDN Element Technical Summary](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#technical_summary).
 - [HTML Element Specification](https://html.spec.whatwg.org/multipage/input.html#the-input-element).
-
-<img width="440" alt="image" src="https://upload.wikimedia.org/wikipedia/commons/9/93/HTML_element_content_categories.png">
 
 ### Headings
 - Use headings (`<h1>` to `<h6>`) to create a logical document structure. Avoid skipping heading levels.
@@ -477,7 +482,7 @@ For more information, this documentation could be helpful:
 - Use `<section>` to define sections in the document. Each section should be thematically grouped.
 - Use `<article>` for self-contained content that can be independently distributed or reused (e.g., blog posts, news articles).
 
-For more information, this documentation could be helpful:
+If you have any doubts, you can refer to this documentation:
 - [MDN Section](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section).
 - [MDN Article](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article).
 - [HTML Element Flow Chart](https://i.sstatic.net/8Ruyj.png).
