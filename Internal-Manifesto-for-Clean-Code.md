@@ -525,7 +525,7 @@ By following these conventions, we can maintain a consistent, readable, and main
 - Use external stylesheets for CSS and avoid inline styles.
 
 ### Valid HTML
-- Ensure the HTML is valid by using a validator such as the W3C Markup Validation Service.
+- Ensure the HTML is valid by using a validator such as the [W3C Markup Validation Service](https://validator.w3.org/).
 
 By following these checklists, we can ensure that our web application is both accessible to all users and compliant with web standards, improving its overall quality and user experience.
 
