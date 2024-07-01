@@ -380,6 +380,45 @@ By following these conventions, we can maintain a consistent, readable, and main
 - **Lazy Loading**: Implement lazy routes and lazy loading for conditional and heavy components to improve performance.
 - **Avoid Prop-Drilling**: Use context or state management libraries to avoid prop-drilling.
 
+#### Lazy evaluation
+
+When rendering child components, prefer using the component or children prop versions. Avoid invoking child components as functions.
+
+:white_check_mark: **Do**: 
+```
+function Page({ user, children }) {
+  return (
+    <Layout>
+      {children}
+    </Layout>
+  );
+}
+
+<Page user={currentUser}>
+    <Comments />
+</Page>
+``` 
+
+:red_circle: **Don't**: 
+
+```
+// {
+//   type: Page,
+//   props: {
+//     children: Comments() // Always runs!
+//   }
+// }
+<Page>
+  {Comments()}
+</Page>
+``` 
+
+> If we called Comments() as a function, it would execute immediately.
+But if we pass a React element, we don’t execute Comments ourselves at all.
+This lets React decide when and whether to call it.
+
+More information can be found [here](https://overreacted.io/react-as-a-ui-runtime/#lazyEvaluation).
+
 ### DOM and Security
 - **Avoid Imperative DOM API**: Do not use imperative DOM APIs; if needed, use `useRef`.
 - **Sanitize Dynamic HTML**: Purify dynamic HTML strings when using `dangerouslySetInnerHTML`.
@@ -457,11 +496,14 @@ By following these conventions, we can maintain a consistent, readable, and main
 
 ### Test with Assistive Technologies
 - Regularly test our site with screen readers (e.g., NVDA, JAWS, VoiceOver).
-- Use automated accessibility testing tools (e.g., Axe, Lighthouse) to identify and fix issues.
+- Use automated accessibility testing tools (e.g., [Axe](https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd), [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview)) to identify and fix issues.
 
 ### Responsive Design
 - Ensure our site is fully responsive and works on various screen sizes and orientations.
 - Use media queries to adapt layouts for different devices.
+- Never use `maximum-scale`, `minimum-scale`, `user-scalable=no`.
+
+> Warning: Usage of user-scalable=no can cause accessibility issues to users with visual impairments such as low vision. [WCAG](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Perceivable#guideline_1.4_make_it_easier_for_users_to_see_and_hear_content_including_separating_foreground_from_background) requires a minimum of 2× scaling; however, the best practice is to enable a 5× zoom.
 
 ### Keyboard Shortcuts
 - Implement and document keyboard shortcuts for common actions if applicable.
@@ -478,6 +520,10 @@ By following these conventions, we can maintain a consistent, readable, and main
 ### Continuous Monitoring
 - Regularly audit our website for accessibility issues.
 - Stay updated with the latest accessibility standards and best practices.
+
+### Other Accessibility Checklists
+- [A11y Project](https://www.a11yproject.com/checklist/).
+- [Web Accessibility Checklist](https://www.webaccessibilitychecklist.com/).
 
 ***
 
