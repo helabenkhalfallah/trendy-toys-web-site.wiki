@@ -326,6 +326,7 @@ To ensure clarity, readability, and maintainability in our project, it is crucia
    ```
 
 ### Import Order
+
 To maintain a clean and organized structure in our code, follow this import order:
 
 1. **Standard Library Imports**: Import built-in Node.js modules.
@@ -458,6 +459,9 @@ More information can be found [here](https://overreacted.io/react-as-a-ui-runtim
 
 ### Responsive Design
 - Use the viewport meta tag to ensure the site is mobile-friendly: `<meta name="viewport" content="width=device-width, initial-scale=1.0">`.
+- Never use `maximum-scale`, `minimum-scale`, `user-scalable=no`.
+- Ensure the site is fully responsive and works on various screen sizes and orientations.
+- Use media queries to adapt layouts for different devices.
 
 ### Semantic HTML
 
@@ -503,7 +507,7 @@ If you have any doubts, you can refer to this documentation:
 ### Valid HTML
 - Ensure the HTML is valid by using a validator such as the [W3C Markup Validation Service](https://validator.w3.org/) or [NU Validator](https://validator.w3.org/nu/).
 
-By following these checklists, we can ensure that our web application is both accessible to all users and compliant with web standards, improving its overall quality and user experience.
+By following these checklists, we can ensure that the web application is both accessible to all users and compliant with web standards, improving its overall quality and user experience.
 
 ***
 
@@ -562,14 +566,14 @@ By following these checklists, we can ensure that our web application is both ac
 - Ensure important updates are conveyed to assistive technologies.
 
 ### Skip Navigation Links
-- Provide a "skip to content" link at the top of our pages to allow users to bypass repetitive navigation.
+- Provide a "skip to content" link at the top of different pages to allow users to bypass repetitive navigation.
 
 ### Test with Assistive Technologies
-- Regularly test our site with screen readers (e.g., NVDA, JAWS, VoiceOver).
+- Regularly test the site with screen readers (e.g., NVDA, JAWS, VoiceOver).
 - Use automated accessibility testing tools (e.g., [Axe](https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd), [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview)) to identify and fix issues.
 
 ### Responsive Design
-- Ensure our site is fully responsive and works on various screen sizes and orientations.
+- Ensure that the site is fully responsive and works on various screen sizes and orientations.
 - Use media queries to adapt layouts for different devices.
 - Never use `maximum-scale`, `minimum-scale`, `user-scalable=no`.
 
@@ -580,7 +584,7 @@ By following these checklists, we can ensure that our web application is both ac
 - Ensure shortcuts do not conflict with existing browser or assistive technology shortcuts.
 
 ### Language Attributes
-- Specify the primary language of our page using the `lang` attribute on the `<html>` element.
+- Specify the primary language of each page using the `lang` attribute on the `<html>` element.
 - Use the `lang` attribute to identify any changes in language within the page content.
 
 ### Accessible Documentation
@@ -588,7 +592,7 @@ By following these checklists, we can ensure that our web application is both ac
 - Ensure users understand how to use interactive elements and provide examples where necessary.
 
 ### Continuous Monitoring
-- Regularly audit our website for accessibility issues.
+- Regularly audit the website for accessibility issues.
 - Stay updated with the latest accessibility standards and best practices.
 
 ### Other Accessibility Checklists
@@ -631,7 +635,7 @@ By following these checklists, we can ensure that our web application is both ac
 - **Minify JavaScript**: Use tools like Terser to minify the JavaScript files.
 - **Tree Shaking**: Ensure the build process supports tree shaking to remove unused code (e.g., configuring Webpack for tree shaking).
 
-By following this checklist, we can optimize the performance of our React web application, making it faster and more efficient for users.
+By following this checklist, we can optimize the performance of the React web application, making it faster and more efficient for users.
 
 ***
 
@@ -683,7 +687,7 @@ Additionally, recommended books:
 
 Ensuring that the web application runs smoothly across different browsers and their versions is crucial. Here are some practices and tools to help ensure browser compatibility:
 
-- **Use core-js**: core-js is a modular standard library for JavaScript, which includes polyfills for ECMAScript up to 2022. Install core-js and import it at the entry point of your application using `import 'core-js/stable';` and `import 'regenerator-runtime/runtime';`.
+- **Use core-js**: core-js is a modular standard library for JavaScript, which includes polyfills for ECMAScript up to 2022. Install core-js and import it at the entry point of the application using `import 'core-js/stable';` and `import 'regenerator-runtime/runtime';`.
 
 - **Check Compatibility with caniuse**: caniuse provides up-to-date browser support tables for front-end web technologies. Visit [caniuse.com](https://caniuse.com) and search for the feature you want to use. Review the tables to ensure the feature is supported in the browsers you need to support.
 
