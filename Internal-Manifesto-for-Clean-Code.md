@@ -513,66 +513,174 @@ By following these checklists, we can ensure that the web application is both ac
 
 ## A11Y Checklist
 
+To ensure accessibility during the design and development process, make sure to consider the following tips:
+
+* Use semantic HTML
+* Add labels to form elements
+* Write descriptive links
+* Text alternatives for images
+* Alternatives for audio content, videos and presentations
+* Make all functionality work with a keyboard
+* Keep pinch and zoom alive
+* Give people enough time to read and use content (animation duration and delay)
+* Use contrasting colors
+* **Use ARIA only if necessary**
+
 ### Semantic HTML
-- Use semantic HTML elements (e.g., `<header>`, `<nav>`, `<main>`, `<footer>`, `<section>`, `<article>`) to structure content meaningfully.
-- Use appropriate heading levels (`<h1>` to `<h6>`) and avoid skipping levels.
+
+Use semantic HTML elements (e.g., `<header>`, `<nav>`, `<main>`, `<footer>`, `<section>`, `<article>`) to structure content meaningfully.
 
 ### ARIA Roles and Attributes
-- Use ARIA roles and attributes to enhance accessibility where needed, but don't overuse them.
+
+- Use ARIA roles and attributes to enhance accessibility **where needed, but don't overuse them**.
+
+> Rule #1: Don’t use ARIA, use native HTML instead: If you can use a native HTML element [[HTML51](https://www.w3.org/TR/using-aria/#bib-html51)] or attribute with the semantics and behavior you require already built in, instead of re-purposing an element and adding an ARIA role, state or property to make it accessible, then do so.
+
+```js
+// DONT
+<h2 role=tab>heading tab</h2>
+
+// DO
+<div role=tab><h2>heading tab</h2></div>
+
+// DONT
+<button role=presentation>press me</button>
+<button aria-hidden="true">press me</button>
+
+// DONT
+<div role="button">Click Me</div>
+
+// DO
+<button>Click Me</button>
+
+// DONT
+<span role="button" tabindex="1">Submit</span>
+
+// DO
+<span role="button" tabindex="0">Submit</span>
+
+// DONT
+<div aria-hidden="true"><button>Submit</button></div>
+
+// DO
+<div><button>Submit</button></div>
+
+// DO
+<label for="password">Password</label>
+<input type="password" id="password">
+```
+
 - Ensure ARIA labels (`aria-label`, `aria-labelledby`, `aria-describedby`) provide meaningful information.
 
+```js
+<img class="fox" alt="What does the fox say?" src="https://upload.wikimedia.org/wikipedia/commons/3/39/Toicon-icon-fandom-howl.svg">
+
+<img role="img" class="fox" alt="What does the fox say?" src="https://upload.wikimedia.org/wikipedia/commons/3/39/Toicon-icon-fandom-howl.svg">
+
+<img role="img" class="fox" aria-label="What does the fox say?" src="https://upload.wikimedia.org/wikipedia/commons/3/39/Toicon-icon-fandom-howl.svg">
+
+<p id="caption1" class="visually-hidden">What does the fox say?</p>
+<img role="img" aria-labelledby="caption1" class="fox" src="https://upload.wikimedia.org/wikipedia/commons/3/39/Toicon-icon-fandom-howl.svg">
+```
+
+- [Accessible SVGs](https://www.smashingmagazine.com/2021/05/accessible-svg-patterns-comparison/).
+- [WAI-ARIA 1.2 Cheat Sheet](https://www.digitala11y.com/wai-aria-1-1-cheat-sheet/).
+
 ### Keyboard Accessibility
+
 - Ensure all interactive elements (e.g., links, buttons, form controls) are accessible via keyboard.
 - Use logical tab order and manage focus with `tabindex` and JavaScript (e.g., `focus()`).
 
+> You don’t need to manually set tab order for every page or view on a website or web app. Not only is this extra, unnecessary work that is difficult to maintain, it may deviate from someone’s expected or desired way to navigate. This results an annoying, confusing, and potentially inaccessible experience. [REF](https://www.a11yproject.com/posts/how-to-use-the-tabindex-attribute/).
+
+![Setting a manual tab order](https://www.a11yproject.com/img/posts/how-to-use-the-tabindex-attribute/manual-tab-order.png)
+
+![Making non-interactive elements focusable](https://www.a11yproject.com/img/posts/how-to-use-the-tabindex-attribute/non-interactive-interactive.png)
+
 ### Form Accessibility
+
 - Use `<label>` elements for all form inputs and ensure they are properly associated using the `for` attribute.
+
+> Whenever possible, use the label element to associate text with form elements explicitly. The for attribute of the label must exactly match the id of the form control.[Labeling Controls](https://www.w3.org/WAI/tutorials/forms/labels/).
+
+```
+<label for="firstname">First name:</label>
+<input type="text" name="firstname" id="firstname"><br>
+
+<input type="checkbox" name="subscribe" id="subscribe">
+<label for="subscribe">Subscribe to newsletter</label>
+
+// Hiding the label element
+<label for="search" class="visuallyhidden">Search: </label>
+<input type="text" name="search" id="search">
+<button type="submit">Search</button>
+```
+
 - Provide descriptive placeholders and ensure forms are navigable and usable with a keyboard.
 
 ### Images
+
 - Provide alternative text (`alt` attribute) for all images.
 - Use descriptive text that conveys the purpose or content of the image.
 
+```
+<p>
+  <img src="phone.png" alt="Telephone:"> 0123 456 7890
+</p>
+<p>
+  <img src="fax.png" alt="Fax:"> 0123 456 7891
+</p>
+```
+
 ### Color Contrast
-- Ensure sufficient color contrast between text and background (use tools like the WebAIM Contrast Checker).
+
+- Ensure sufficient color contrast between text and background (use tools like the [WebAIM](https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh) Contrast Checker).
 - Avoid using color as the sole means of conveying information.
 
 ### Text Resizing
+
 - Ensure text can be resized up to 200% without loss of content or functionality.
 - Use relative units (e.g., `em`, `rem`) for font sizes.
 
 ### Media Accessibility
+
 - Provide captions and transcripts for all video and audio content.
 - Ensure media controls are keyboard accessible.
 
+[Making Audio and Video Media Accessible](https://www.w3.org/WAI/media/av/).
+
 ### Link Text
+
 - Use descriptive link text that makes sense out of context (avoid "click here" or "read more").
 - Ensure links are distinguishable (e.g., underline or different color).
 
 ### Headings and Landmarks
+
 - Use headings (`<h1>` to `<h6>`) to create a clear structure and hierarchy.
 - Use landmarks (e.g., `<header>`, `<nav>`, `<main>`, `<footer>`) to help users navigate the content.
+- Use appropriate heading levels (`<h1>` to `<h6>`) and avoid skipping levels.
 
 ### Focus Management
+
 - Ensure a visible focus indicator is present for all interactive elements.
 - Manage focus order and ensure focus moves to new content dynamically added to the page.
 
 ### Error Messages
+
 - Provide clear and specific error messages for form validation.
 - Ensure error messages are programmatically associated with the corresponding form fields.
 
 ### ARIA Live Regions
+
 - Use ARIA live regions (e.g., `aria-live="polite"`) to announce dynamic content updates.
 - Ensure important updates are conveyed to assistive technologies.
 
 ### Skip Navigation Links
+
 - Provide a "skip to content" link at the top of different pages to allow users to bypass repetitive navigation.
 
-### Test with Assistive Technologies
-- Regularly test the site with screen readers (e.g., NVDA, JAWS, VoiceOver).
-- Use automated accessibility testing tools (e.g., [Axe](https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd), [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview)) to identify and fix issues.
-
 ### Responsive Design
+
 - Ensure that the site is fully responsive and works on various screen sizes and orientations.
 - Use media queries to adapt layouts for different devices.
 - Never use `maximum-scale`, `minimum-scale`, `user-scalable=no`.
@@ -580,18 +688,27 @@ By following these checklists, we can ensure that the web application is both ac
 > Warning: Usage of user-scalable=no can cause accessibility issues to users with visual impairments such as low vision. [WCAG](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Perceivable#guideline_1.4_make_it_easier_for_users_to_see_and_hear_content_including_separating_foreground_from_background) requires a minimum of 2× scaling; however, the best practice is to enable a 5× zoom.
 
 ### Keyboard Shortcuts
+
 - Implement and document keyboard shortcuts for common actions if applicable.
 - Ensure shortcuts do not conflict with existing browser or assistive technology shortcuts.
 
 ### Language Attributes
+
 - Specify the primary language of each page using the `lang` attribute on the `<html>` element.
 - Use the `lang` attribute to identify any changes in language within the page content.
 
 ### Accessible Documentation
+
 - Provide clear and accessible documentation for any custom components or widgets.
 - Ensure users understand how to use interactive elements and provide examples where necessary.
 
+### Test with Assistive Technologies
+
+- Regularly test the site with screen readers (e.g., NVDA, JAWS, VoiceOver).
+- Use automated accessibility testing tools (e.g., [Axe](https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd), [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview)) to identify and fix issues, and [WAVE](https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh).
+
 ### Continuous Monitoring
+
 - Regularly audit the website for accessibility issues.
 - Stay updated with the latest accessibility standards and best practices.
 
