@@ -720,39 +720,328 @@ Use semantic HTML elements (e.g., `<header>`, `<nav>`, `<main>`, `<footer>`, `<s
 
 ## Performance Checklist for React Web Applications
 
-### General Performance Tips
-- **Use Code Splitting**: Dynamically import components to split the codebase into smaller chunks, which can be loaded on demand (e.g., `React.lazy`).
-- **Enable Gzip Compression**: Enable Gzip compression on the server to reduce the size of transmitted files.
-- **Optimize Images**: Use optimized image formats (e.g., WebP) and serve appropriately sized images.
-- **Lazy Load Images**: Use lazy loading for images to load them only when they enter the viewport (e.g., `loading="lazy"` attribute).
+# Lazy-First
 
-### Bundling and Analysis
-- **Bundlephobia**: Use Bundlephobia to check the size of npm packages before adding them to project.
-- **Webpack Bundle Analyzer**: Use Webpack Bundle Analyzer to visualize the size of the Webpack output files with an interactive zoomable treemap (e.g., installing `webpack-bundle-analyzer`).
+The “Lazy-First” pattern is a strategy that prioritizes the asynchronous and on-demand loading of critical resources such as images and JavaScript. This approach ensures that the main thread remains unblocked, enabling it to promptly respond to user interactions.
 
-### Library Optimization
-- **Use Modular Libraries**: Import only the parts of a library that you need (e.g., `import debounce from 'lodash/debounce'` instead of `import _ from 'lodash'`).
-- **Replace Large Libraries**: Replace large libraries with smaller, more focused alternatives (e.g., replace `moment` with `date-fns` or `dayjs`).
+## Techniques
 
-### React-Specific Performance Tips
-- **Use PureComponent or React.memo**: Use `React.PureComponent` or `React.memo` to avoid unnecessary re-renders.
-- **Use useCallback and useMemo**: Memoize functions and values to avoid unnecessary re-renders (e.g., `useCallback` and `useMemo` hooks).
-- **Avoid Inline Functions in JSX**: Avoid defining functions inline in JSX to prevent re-creation on every render.
+### Import On Visibility
 
-### Network Optimization
-- **Use Service Workers**: Implement service workers to cache assets and serve them from the cache, reducing network requests.
-- **Prefetch and Preconnect**: Use `<link rel="prefetch">` and `<link rel="preconnect">` to speed up resource loading.
+Load resources only when they become visible on the screen.
 
-### CSS Optimization
-- **Minify CSS**: Use tools like cssnano to minify the CSS files.
-- **Critical CSS**: Extract critical CSS and inline it in the HTML to reduce render-blocking.
-- **CSS Modules**: Use CSS Modules to scope CSS locally and reduce the chance of style conflicts.
+**Example: Using react-lazy-load-image-component**
 
-### JavaScript Optimization
-- **Minify JavaScript**: Use tools like Terser to minify the JavaScript files.
-- **Tree Shaking**: Ensure the build process supports tree shaking to remove unused code (e.g., configuring Webpack for tree shaking).
+```javascript
+import React from 'react';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
-By following this checklist, we can optimize the performance of the React web application, making it faster and more efficient for users.
+const MyComponent = () => (
+  <div>
+    <LazyLoadImage
+      alt="example"
+      height={200}
+      src="example.jpg" 
+      width={200} 
+    />
+    <span>Image will load when visible</span>
+  </div>
+);
+
+export default MyComponent;
+```
+
+### Import On Interaction
+
+Load resources when a user interaction occurs that requires them.
+
+**Example: Dynamic imports on button click**
+
+```javascript
+import React, { useState, Suspense } from 'react';
+
+const LazyComponent = React.lazy(() => import('./LazyComponent'));
+
+function MyComponent() {
+  const [load, setLoad] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setLoad(true)}>Load</button>
+      {load && (
+        <Suspense fallback={<span>Loading...</span>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+}
+
+export default MyComponent;
+```
+
+### Dynamic Import
+
+Use the dynamic `import()` syntax in JavaScript to load modules on-demand:
+
+```javascript
+button.addEventListener('click', event => {
+  import('./myLibrary.js')
+    .then(module => {
+      // Use the imported module
+    })
+    .catch(error => {
+      // Handle the error
+      console.error("Error loading module: ", error);
+    });
+});
+```
+
+### Bundle Splitting
+
+Split your code into multiple bundles or chunks that can be loaded on demand or in parallel.
+
+**Example: Using React.lazy for bundle splitting**
+
+```javascript
+import React, { Suspense } from 'react';
+
+const ComponentA = React.lazy(() => import('./ComponentA'));
+const ComponentB = React.lazy(() => import('./ComponentB'));
+
+function MyComponent() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ComponentA />
+      <ComponentB />
+    </Suspense>
+  );
+}
+
+export default MyComponent;
+```
+
+### Route Based Splitting
+
+Split your code based on the routes of your application. This way, code for a particular route or view is only loaded when the user navigates to that route.
+
+**Example: Using React.lazy with React Router**
+
+```javascript
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+
+const Home = lazy(() => import('./routes/Home'));
+const About = lazy(() => import('./routes/About'));
+
+const App = () => (
+  <Router>
+    <Suspense fallback={<div>Loading...</div>}>
+      <Switch>
+        <Route exact path="/" component={Home}/>
+        <Route path="/about" component={About}/>
+      </Switch>
+    </Suspense>
+  </Router>
+);
+
+export default App;
+```
+
+### List Virtualization
+
+Only render the items in a list that are currently visible, improving performance for large lists.
+
+**Example: Using react-window for list virtualization**
+
+```javascript
+import React from 'react';
+import { FixedSizeList as List } from 'react-window';
+
+const MyComponent = () => (
+  <List
+    height={150}
+    itemCount={1000}
+    itemSize={35}
+    width={300}
+  >
+    {({ index, style }) => (
+      <div style={style}>Row {index}</div>
+    )}
+  </List>
+);
+
+export default MyComponent;
+```
+
+# Small is Better
+
+When it comes to web performance, smaller is indeed better. This applies to:
+
+- **Critical Resources**: Smaller file sizes mean faster load times and a better user experience.
+- **DOM Nodes**: A smaller DOM tree results in faster rendering and less memory usage.
+- **npm Dependencies**: Smaller npm packages reduce the size of your application bundle, leading to faster load times.
+
+## Tips
+
+### Image Optimization
+
+Images, including SVGs, should be optimized before use. The WebP format is recommended as it provides superior compression for images on the web.
+
+### Reducing DOM Nodes
+
+Techniques such as pagination and “load more” buttons can be used to limit the number of DOM nodes that need to be rendered at once.
+
+### Analyzing npm Package Size
+
+Before adding an npm package, analyze its size with tools like Bundlephobia.
+
+### Tree Shaking
+
+Tree shaking is a method of optimizing your application by eliminating unused code. Prefer libraries that support modular exports to enable tree shaking.
+
+# Modern is More Efficient
+
+Modernizing your technical stack and keeping npm dependencies up-to-date is crucial for maintaining an efficient and performant application.
+
+### Webpack 4 to Webpack 5
+
+Transitioning from Webpack 4 to Webpack 5 can lead to significant improvements in build performance.
+
+### babel/polyfill to core-js
+
+Babel/polyfill has been deprecated in favor of directly including core-js and regenerator-runtime.
+
+### React 16 to React 18
+
+Upgrading from React 16 to React 18 introduces concurrent mode, automatic batching, and transitions for smoother user interfaces.
+
+Regular updates bring new features and performance improvements, but thoroughly test your application after each update to avoid breaking changes.
+
+# Adaptive Serving
+
+Adaptive Serving adjusts the delivery of resources based on the user’s network conditions and device capabilities.
+
+### Network Information API
+
+```javascript
+if ('connection' in navigator) {
+  const connection = navigator.connection;
+  console.log(`Effective network type: ${connection.effectiveType}`);
+  console.log(`Downlink speed: ${connection.downlink}Mb/s`);
+}
+```
+
+### Reduced Data Usage Mode
+
+```javascript
+if ('connection' in navigator) {
+  const connection = navigator.connection;
+  if (connection.saveData) {
+    console.log('User has enabled data saver mode');
+  }
+}
+```
+
+### Device Capabilities
+
+Detect device capabilities using APIs like the Hardware Concurrency API:
+
+```javascript
+const numCores = navigator.hardwareConcurrency;
+console.log(`Number of CPU cores: ${numCores}`);
+```
+
+### Using the srcset Attribute
+
+```html
+<img srcset="small.jpg 500w,
+             medium.jpg 1000w,
+             large.jpg 1500w"
+     sizes="(max-width: 600px) 500px,
+            (max-width: 900px) 1000px,
+            1500px"
+     src="fallback.jpg"
+     alt="example">
+```
+
+# Other Tips
+
+### React’s useTransition Hook
+
+React’s useTransition hook is part of the Concurrent Mode API, allowing smoother transitions in your app.
+
+### Algorithm Optimization
+
+Optimize algorithms to reduce computational complexity and improve performance.
+
+### Choosing the Right Data Structure
+
+Select the most efficient data structure for your application's needs.
+
+### Prefetching
+
+Load data or resources in advance, anticipating future requests.
+
+### Preloading
+
+Load resources that will be needed in the current navigation to improve performance.
+
+### Compression (Gzip or Brotli)
+
+Use compression algorithms like Gzip or Brotli to reduce file sizes and improve load times.
+
+## Define a Performance Budget
+
+First, you need to define a performance budget for your bundle size. This could be a specific size limit (e.g., 200KB gzipped) that you don’t want your JavaScript bundle to exceed.
+
+### Use a Bundle Analyzer
+
+You can use a tool like `webpack-bundle-analyzer` to visualize the size of your webpack output files. This can help you understand what’s contributing to the size of your bundle.
+
+**Example: Adding webpack-bundle-analyzer to webpack.config.js**
+```javascript
+// webpack.config.js
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
+
+module.exports = {
+  //...
+  plugins: [
+    new BundleAnalyzerPlugin()
+  ]
+}
+```
+
+### Add a Check in Your CI Pipeline
+
+You can add a step in your CI pipeline that checks the size of your bundle. If the size exceeds your performance budget, you can fail the build. This prevents PRs that would violate your performance budget from being merged.
+
+**Example: GitHub Actions workflow for checking bundle size**
+```yaml
+# .github/workflows/main.yml
+name: Check Bundle Size
+on: [pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Use Node.js
+      uses: actions/setup-node@v1
+      with:
+        node-version: '14'
+    - name: Install Dependencies
+      run: npm ci
+    - name: Build
+      run: npm run build
+    - name: Check Bundle Size
+      run: |
+        SIZE=$(gzip -c build/static/js/*.js | wc -c)
+        MAX_SIZE=200000 # 200KB
+        if [ $SIZE -gt $MAX_SIZE ]; then
+          echo "Bundle size ($SIZE bytes) is over the performance budget ($MAX_SIZE bytes)."
+          exit 1
+```
 
 ***
 
