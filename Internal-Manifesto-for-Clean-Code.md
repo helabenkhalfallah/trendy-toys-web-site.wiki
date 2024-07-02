@@ -720,13 +720,11 @@ Use semantic HTML elements (e.g., `<header>`, `<nav>`, `<main>`, `<footer>`, `<s
 
 ## Performance Checklist for React Web Applications
 
-# Lazy-First
+### Lazy-First
 
 The “Lazy-First” pattern is a strategy that prioritizes the asynchronous and on-demand loading of critical resources such as images and JavaScript. This approach ensures that the main thread remains unblocked, enabling it to promptly respond to user interactions.
 
-## Techniques
-
-### Import On Visibility
+#### Import On Visibility
 
 Load resources only when they become visible on the screen.
 
@@ -751,7 +749,7 @@ const MyComponent = () => (
 export default MyComponent;
 ```
 
-### Import On Interaction
+#### Import On Interaction
 
 Load resources when a user interaction occurs that requires them.
 
@@ -780,7 +778,7 @@ function MyComponent() {
 export default MyComponent;
 ```
 
-### Dynamic Import
+#### Dynamic Import
 
 Use the dynamic `import()` syntax in JavaScript to load modules on-demand:
 
@@ -797,7 +795,7 @@ button.addEventListener('click', event => {
 });
 ```
 
-### Bundle Splitting
+#### Bundle Splitting
 
 Split your code into multiple bundles or chunks that can be loaded on demand or in parallel.
 
@@ -821,7 +819,7 @@ function MyComponent() {
 export default MyComponent;
 ```
 
-### Route Based Splitting
+#### Route Based Splitting
 
 Split your code based on the routes of your application. This way, code for a particular route or view is only loaded when the user navigates to that route.
 
@@ -848,7 +846,7 @@ const App = () => (
 export default App;
 ```
 
-### List Virtualization
+#### List Virtualization
 
 Only render the items in a list that are currently visible, improving performance for large lists.
 
@@ -874,7 +872,7 @@ const MyComponent = () => (
 export default MyComponent;
 ```
 
-# Small is Better
+### Small is Better
 
 When it comes to web performance, smaller is indeed better. This applies to:
 
@@ -882,47 +880,45 @@ When it comes to web performance, smaller is indeed better. This applies to:
 - **DOM Nodes**: A smaller DOM tree results in faster rendering and less memory usage.
 - **npm Dependencies**: Smaller npm packages reduce the size of your application bundle, leading to faster load times.
 
-## Tips
-
-### Image Optimization
+#### Image Optimization
 
 Images, including SVGs, should be optimized before use. The WebP format is recommended as it provides superior compression for images on the web.
 
-### Reducing DOM Nodes
+#### Reducing DOM Nodes
 
 Techniques such as pagination and “load more” buttons can be used to limit the number of DOM nodes that need to be rendered at once.
 
-### Analyzing npm Package Size
+#### Analyzing npm Package Size
 
 Before adding an npm package, analyze its size with tools like Bundlephobia.
 
-### Tree Shaking
+#### Tree Shaking
 
 Tree shaking is a method of optimizing your application by eliminating unused code. Prefer libraries that support modular exports to enable tree shaking.
 
-# Modern is More Efficient
+### Modern is More Efficient
 
 Modernizing your technical stack and keeping npm dependencies up-to-date is crucial for maintaining an efficient and performant application.
 
-### Webpack 4 to Webpack 5
+#### Webpack 4 to Webpack 5
 
 Transitioning from Webpack 4 to Webpack 5 can lead to significant improvements in build performance.
 
-### babel/polyfill to core-js
+#### babel/polyfill to core-js
 
 Babel/polyfill has been deprecated in favor of directly including core-js and regenerator-runtime.
 
-### React 16 to React 18
+#### React 16 to React 18
 
 Upgrading from React 16 to React 18 introduces concurrent mode, automatic batching, and transitions for smoother user interfaces.
 
 Regular updates bring new features and performance improvements, but thoroughly test your application after each update to avoid breaking changes.
 
-# Adaptive Serving
+### Adaptive Serving
 
 Adaptive Serving adjusts the delivery of resources based on the user’s network conditions and device capabilities.
 
-### Network Information API
+#### Network Information API
 
 ```javascript
 if ('connection' in navigator) {
@@ -932,7 +928,7 @@ if ('connection' in navigator) {
 }
 ```
 
-### Reduced Data Usage Mode
+#### Reduced Data Usage Mode
 
 ```javascript
 if ('connection' in navigator) {
@@ -943,7 +939,7 @@ if ('connection' in navigator) {
 }
 ```
 
-### Device Capabilities
+#### Device Capabilities
 
 Detect device capabilities using APIs like the Hardware Concurrency API:
 
@@ -952,7 +948,7 @@ const numCores = navigator.hardwareConcurrency;
 console.log(`Number of CPU cores: ${numCores}`);
 ```
 
-### Using the srcset Attribute
+#### Using the srcset Attribute
 
 ```html
 <img srcset="small.jpg 500w,
@@ -965,41 +961,42 @@ console.log(`Number of CPU cores: ${numCores}`);
      alt="example">
 ```
 
-# Other Tips
+### Other Tips
 
-### React’s useTransition Hook
+#### React’s useTransition Hook
 
 React’s useTransition hook is part of the Concurrent Mode API, allowing smoother transitions in your app.
 
-### Algorithm Optimization
+#### Algorithm Optimization
 
 Optimize algorithms to reduce computational complexity and improve performance.
 
-### Choosing the Right Data Structure
+#### Choosing the Right Data Structure
 
 Select the most efficient data structure for your application's needs.
 
-### Prefetching
+#### Prefetching
 
 Load data or resources in advance, anticipating future requests.
 
-### Preloading
+#### Preloading
 
 Load resources that will be needed in the current navigation to improve performance.
 
-### Compression (Gzip or Brotli)
+#### Compression (Gzip or Brotli)
 
 Use compression algorithms like Gzip or Brotli to reduce file sizes and improve load times.
 
-## Define a Performance Budget
+#### Define a Performance Budget
 
 First, you need to define a performance budget for your bundle size. This could be a specific size limit (e.g., 200KB gzipped) that you don’t want your JavaScript bundle to exceed.
 
-### Use a Bundle Analyzer
+#### Use a Bundle Analyzer
 
 You can use a tool like `webpack-bundle-analyzer` to visualize the size of your webpack output files. This can help you understand what’s contributing to the size of your bundle.
 
 **Example: Adding webpack-bundle-analyzer to webpack.config.js**
+
 ```javascript
 // webpack.config.js
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
@@ -1012,7 +1009,7 @@ module.exports = {
 }
 ```
 
-### Add a Check in Your CI Pipeline
+#### Add a Check in Your CI Pipeline
 
 You can add a step in your CI pipeline that checks the size of your bundle. If the size exceeds your performance budget, you can fail the build. This prevents PRs that would violate your performance budget from being merged.
 
