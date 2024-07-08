@@ -978,7 +978,7 @@ if ('connection' in navigator) {
 
 #### Device Capabilities
 
-Detect device capabilities using APIs like the Hardware Concurrency API:
+Detect device capabilities using APIs like the `hardwareConcurrency` or `deviceMemory`:
 
 ```javascript
 // https://developer.mozilla.org/en-US/docs/Web/API/Navigator/hardwareConcurrency
