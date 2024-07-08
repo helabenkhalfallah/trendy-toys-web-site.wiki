@@ -918,14 +918,51 @@ Regular updates bring new features and performance improvements, but thoroughly 
 
 Adaptive Serving adjusts the delivery of resources based on the user’s network conditions and device capabilities.
 
+- [Adaptive Loading - Improving web performance on low-end devices](https://addyosmani.com/blog/adaptive-loading/).
+- [Adaptive Serving using JavaScript and the Network Information API](https://addyosmani.com/blog/adaptive-serving/).
+- [Connection-Aware Components](https://mxb.dev/blog/connection-aware-components/).
+- [Capabilities](https://web.dev/learn/pwa/capabilities).
+- [react-adaptive-hooks](https://github.com/GoogleChromeLabs/react-adaptive-hooks).
+- [Sophisticated Adaptive Loading Strategies](https://medium.com/@roderickhsiao/sophisticated-adaptive-loading-strategies-7118341fcf91).
+- [Serving Adaptive Components Using the Network Information API](https://dev.to/vorillaz/serving-adaptive-components-using-the-network-information-api-lbo).
+- [Adaptive serving based on network quality](https://web.dev/articles/adaptive-serving-based-on-network-quality).
+
+<img width="800" alt="image" src="https://addyosmani.com/assets/images/4z66d75fid8fje27lp2y.png">
+
 #### Network Information API
 
 ```javascript
+// https://developer.mozilla.org/en-US/docs/Web/API/Network_Information_API
 if ('connection' in navigator) {
-  const connection = navigator.connection;
-  console.log(`Effective network type: ${connection.effectiveType}`);
-  console.log(`Downlink speed: ${connection.downlink}Mb/s`);
+    const connection = navigator.connection;
+    console.log(`Effective network type: ${connection.effectiveType}`);
+    console.log(`Downlink speed: ${connection.downlink}Mb/s`);
 }
+
+// https://mxb.dev/blog/connection-aware-components/
+switch(connectionType) {
+    case '4g':
+        return <Video src={videoSrc} />
+
+    case '3g':
+        return <Image src={imageSrc.hires} alt={alt} />
+
+    default:
+        return <Image src={imageSrc.lowres} alt={alt} />
+}
+
+
+// We can use the connection.onchange event listener to monitor for connection changes
+function onConnectionChange() {
+    const { rtt, downlink, effectiveType,  saveData } = navigator.connection;
+
+    console.log(`Effective network connection type: ${effectiveType}`);
+    console.log(`Downlink Speed/bandwidth estimate: ${downlink}Mb/s`);
+    console.log(`Round-trip time estimate: ${rtt}ms`);
+    console.log(`Data-saver mode on/requested: ${saveData}`);
+}
+
+navigator.connection.addEventListener('change', onConnectionChange)
 ```
 
 #### Reduced Data Usage Mode
@@ -944,8 +981,30 @@ if ('connection' in navigator) {
 Detect device capabilities using APIs like the Hardware Concurrency API:
 
 ```javascript
+// https://developer.mozilla.org/en-US/docs/Web/API/Navigator/hardwareConcurrency
 const numCores = navigator.hardwareConcurrency;
 console.log(`Number of CPU cores: ${numCores}`);
+
+// https://www.builder.io/blog/web-apis-smooth-resource-intensive-apps
+const concurrency = navigator.hardwareConcurrency;
+let quality;
+if (concurrency < 2) {
+  quality = 'low';
+} else if (concurrency < 4) {
+  quality = 'normal';
+} else {
+  quality = 'high';
+}
+
+const memory = navigator.deviceMemory;
+let textureQuality;
+if (memory < 2) {
+  textureQuality = 'low';
+} else if (memory < 4) {
+  textureQuality = 'normal';
+} else {
+  textureQuality = 'high';
+}
 ```
 
 #### Using the srcset Attribute
