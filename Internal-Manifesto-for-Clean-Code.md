@@ -173,19 +173,17 @@ To ensure clarity, readability, and maintainability in our project, it is crucia
    const add = (a, b) => a + b;
    ```
 
-4. **Naming Conventions**:
-   - **Explanation**: Consistency in naming improves code readability and maintainability.
-   - **Variables/Functions**: camelCase
-     ```javascript
-     let userAge = 25;
-     function getUserAge() { return userAge; }
-     ```
-   - **Classes**: PascalCase
-     ```javascript
-     class UserProfile {
-       constructor(name) { this.name = name; }
-     }
-     ```
+4. Equality: Use strict equality (===) to avoid implicit type coercion.
+
+if (a === b) { /* ... */ }
+Utilisez ce code [avec précaution](https://github.com/faq#coding).
+
+Template Literals: Use template literals for string concatenation.
+
+JavaScript
+const message = `Hello, ${userName}!`;
+Utilisez ce code [avec précaution](https://github.com/faq#coding).
+
 
 ### TypeScript
 1. **Type Annotations**:
