@@ -5,6 +5,7 @@
 ### Development Language: JavaScript
 
 The "Trendy Toys" website is developed using JavaScript. It is the language most mastered by the development team, which will be beneficial:
+
 - To master the source code.
 - To master the evolution of the source code base.
 - To be more reactive in case of bugs or performance problems.
@@ -32,119 +33,134 @@ The "Trendy Toys" website is developed using JavaScript. It is the language most
 
 ### SAGE(S) Driven Design
 
-SAGE(S) refers to Semantic, Accessible, Green, Easy, and Secure.
+SAGE(S) refers to **S**emantic, **A**ccessible, **G**reen, **E**asy, and **S**ecure.
 
-Semantic HTML structures content based on its meaning, not just its appearance. This leads to cleaner, understandable, and maintainable code. 
+* **Semantic:** Use semantic HTML to structure content based on meaning, improving code clarity, SEO, and accessibility.
+* **Accessible:** Make the website usable for everyone, regardless of disabilities, by following accessibility guidelines (WCAG).
+* **Green:**  Build sustainable websites by optimizing images, minimizing videos and animations, using lazy loading, and choosing green hosting.
+* **Easy (KISS):** Write simple and understandable code by reducing nesting, using self-documenting code, adopting declarative approaches, abstraction, composition, and reusability (DRY).
+* **Secure:** Prioritize security by sanitizing inputs, avoiding risky practices, using secure libraries, and following secure coding principles.
 
-Then, it makes it easier for search engines and assistive devices (Web accessibility tools) to understand the content of a webpage. Several models, including the Document Object Model (DOM), CSS Object Model (CSSOM), and the Accessibility Object Model (AOM), are created by the browser as it processes content. Assistive devices such as screen readers leverage the AOM to understand and interpret content. An AOM that is semantically rich can make a webpage more accessible than one that is confusing.
-
-The aim of being accessible is to make the website, with its data and functions, accessible to anyone, regardless of their use or any difficulties they might encounter. 
-
-To create sustainable, energy-efficient websites, we should follow these best practices:
-* Optimize images to decrease file size.
-* Minimize the use of videos.
-* Avoid unnecessary animations.
-* Use lazy loading for images and media.
-* Configure web caching.
-* Enhance site navigation to make it easier to locate information.
-* Choose a green web host.
-
-In order to make the code KISS-friendly, keep these strategies in mind:
-* Reduce nesting and deep nesting (avoid callbacks, nest if/for/while).
-* Self-documenting code (good names are more effective than lengthy descriptive comments).
-* Adopt a declarative approach.
-* Abstraction (hiding complexity).
-* Composition (splitting long functions).
-* Reusability (DRY: Don't Repeat Yourself).
-
-In order to make the code secure, keep these strategies in mind:
-* Accessing the DOM with React is a bad practice, regardless of the API used: dangerously SetInnerHTML, React.createElement, useRef, createRef, or findDOMNode.
-* If using 'dangerouslySetInnerHTML' is the only option, it is imperative to sanitize the HTML string with DOMPurify.
-* Sanitizing each URL used is a requirement.
-* Validating input is required for data from all potentially unreliable sources, including frontend, backend, and even partners and suppliers.
-* Purifying any JSON that React.createElement will directly use is necessary.
-* It is crucial to sanitize any content assigned to innerHtml, outerHTML, write, and writeln.
-* To detect vulnerable dependencies, run the 'npm audit' command frequently.
-* The linter must be activated, set up properly, and used effectively.
-* Defensive programming is a technique that helps to write code that is more resistant to bugs and vulnerabilities.
-* Continually checking security issues is necessary.
-
----
+***
 
 ## Architecture Decision Records (ADRs)
 
-1. [ADR-001: Use Combined Architectural Patterns](#adr-001-use-combined-architectural-patterns)
+1. [ADR-001: HOFA - A Combined Architectural Patterns](#adr-001-use-combined-architectural-patterns)
 2. [ADR-002: Automate Project Setup and Management](#adr-002-automate-project-setup-and-management)
 
-### ADR-001: Use Combined Architectural Patterns
+### ADR-001: HOFA - A Combined Architectural Patterns
 
-#### Status
-Accepted
+#### Status: Accepted
 
 #### Context
+
 Our frontend application requires a robust architecture to handle complex UI requirements, ensure maintainability, and promote reusability. We aim to combine several architectural patterns to achieve these goals.
 
 #### Decision
-We will use a combination of Atomic Design, Unidirectional Architecture (Redux), Hexagonal Architecture (Ports and Adapters), Onion Architecture, and Feature-Sliced Design.
+
+HOFA architecture represents the combination of **H**exagonal architecture, **O**nion architecture, **F**eature-sliced design, and **A**tomic Design. This combined approach leverages the strengths of each methodology to create a robust, modular, and maintainable software architecture.
+
+**Folder Structure Example:**
+
+```plaintext
+frontend-project/
+├── src/
+│   ├── assets/              # Static assets (images, fonts, etc.)
+│   ├── common/              # Shared resources
+│   │   ├── components/      # Reusable UI components (Atomic Design)
+│   │   │   ├── atoms/       # Basic building blocks (buttons, inputs, labels)
+│   │   │   ├── molecules/    # Small component groups (forms, search bars)
+│   │   │   ├── organisms/    # Complex UI sections (headers, navigation)
+│   │   │   └── templates/    # Page-level layouts
+│   │   ├── hooks/            # Custom React hooks
+│   │   ├── utils/            # Helper functions, constants, etc.
+│   │   └── config/            # Configuration files
+│   ├── features/            # Core application features (e.g., auth, dashboard)
+│   │   └── [feature-name]/
+│   │       ├── api/          # API request functions (using adapters)
+│   │       ├── components/
+│   │       ├── pages/
+│   │       └── state/        # Feature-specific state logic
+│   ├── infrastructure/      # External dependencies and adapters
+│   │   ├── adapters/
+│   │   │   ├── api/          # API adapters (e.g., fetch, axios)
+│   │   │   ├── storage/      # LocalStorage adapter
+│   │   │   └── state/        # State management adapters
+│   │   ├── logging/          # Error tracking and logging services
+│   │   └── providers/        # Global context providers
+│   └── App.jsx              # Main application component
+├── public/                  # Static assets served directly (index.html, etc.)
+└── ...
+```
+
+#### Benefits
+
+* **Modularity and Reusability:** Atomic Design promotes reusable UI components.
+* **Feature-Specific Structure:** Features are organized in independent directories.
+* **State Management:**  State management is organized and scoped appropriately.
+* **Clear Separation of Concerns:** Onion Architecture principles are applied.
+* **Scalability and Maintainability:**  The architecture promotes scalability and maintainability.
+* **Development Efficiency:** Clear structure and organization improve developer efficiency.
+
+#### Trade-offs
+
+* **Learning Curve:** Requires understanding of multiple architectural patterns.
+* **Setup Time:** Initial setup and configuration can be time-consuming.
+* **Boilerplate Code:** Can introduce boilerplate code.
+* **Strict Boundaries:** Adhering to boundaries can increase complexity for simple tasks.
+* **Consistency:** Maintaining consistency across a large codebase can be challenging.
+
+#### Mitigation Strategies
+
+* **Automation:** Automate repetitive tasks to streamline development and reduce boilerplate.
+* **Tools:** Utilize tools like Redux Toolkit to simplify state management.
 
 #### Consequences
-- **Positive:**
-  - Promotes reusability and consistency through Atomic Design.
-  - Ensures predictable state management with Unidirectional Architecture (Redux).
-  - Decouples components and facilitates extensibility using Hexagonal Architecture.
-  - Defines clear boundaries and enhances maintainability with Onion Architecture.
-  - Organizes code by features, making it easier to manage and scale with Feature-Sliced Design.
-- **Negative:**
-  - Increases initial complexity and learning curve for new developers.
-  - May require additional tooling and automation to manage boilerplate code.
-  - Requires diligent adherence to architectural principles to avoid degradation.
+
+* **Positive:** Reusability, maintainability, scalability, testability.
+* **Negative:** Increased complexity, potential for overhead, requires diligence.
 
 #### Options Considered
-1. **Traditional MVC:**
-   - **Pros:** Simpler to set up, widely understood.
-   - **Cons:** Less modular, harder to scale and maintain.
-2. **Single Architecture Pattern:**
-   - **Pros:** Simpler implementation.
-   - **Cons:** Lacks the flexibility and benefits of a combined approach.
+
+* **Traditional MVC:**  Simpler, but less modular and scalable.
+* **Single Architecture Pattern:**  Simpler implementation, but less flexible.
 
 #### Rationale
-The combined approach was chosen to leverage the strengths of each pattern, providing a robust and scalable architecture that meets the complex needs of our frontend application.
+
+The combined approach (HOFA) was chosen to leverage the strengths of each pattern, providing a robust and scalable architecture that meets the complex needs of our frontend application.
 
 ---
 
 ### ADR-002: Automate Project Setup and Management
 
-#### Status
-Accepted
+#### Status: Accepted
 
 #### Context
-Given the complexity of our chosen architecture, manually setting up and managing the project can be error-prone and time-consuming. Automation can help streamline these processes.
+
+Manual project setup and management can be error-prone and time-consuming, especially with a complex architecture like HOFA.
 
 #### Decision
-We will use automation tools, such as a custom CLI or existing tools like Redux Toolkit, to streamline project setup and management.
+
+We will use automation tools to streamline these processes. This may include:
+
+* **Custom CLI:** Develop a CLI tailored to our specific project needs.
+* **Existing Tools:** Utilize existing tools like Redux Toolkit, Create React App, or Hygen.
+* **Scripts:** Create scripts to automate common tasks (e.g., generating components, setting up tests).
 
 #### Consequences
-- **Positive:**
-  - Reduces boilerplate code and repetitive tasks.
-  - Ensures consistency across the project.
-  - Accelerates development by providing predefined templates and configurations.
-- **Negative:**
-  - Initial setup of automation tools requires effort.
-  - Maintenance of custom automation scripts or tools may introduce overhead.
+
+* **Positive:** Reduced boilerplate, consistency, faster development.
+* **Negative:** Initial setup effort, potential maintenance overhead.
 
 #### Options Considered
-1. **Manual Setup:**
-   - **Pros:** Greater control over project configuration.
-   - **Cons:** Time-consuming, prone to errors, inconsistent setups.
-2. **Custom CLI:**
-   - **Pros:** Tailored to our specific needs, highly customizable.
-   - **Cons:** Requires development and maintenance effort.
-3. **Existing Tools (e.g., Redux Toolkit):**
-   - **Pros:** Well-supported, reduces initial setup effort.
-   - **Cons:** May not cover all specific requirements.
+
+* **Manual Setup:** More control, but time-consuming and error-prone.
+* **Custom CLI:** Highly customizable, but requires development and maintenance.
+* **Existing Tools:** Well-supported, but may not cover all needs.
 
 #### Rationale
-Automation tools will help mitigate some trade-offs associated with our combined architecture by streamlining development processes, reducing boilerplate code, and ensuring consistency.
+
+Automation will help mitigate the trade-offs of HOFA by reducing manual effort, ensuring consistency, and accelerating development.
 
 ***
 
