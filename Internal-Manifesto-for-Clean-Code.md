@@ -144,28 +144,60 @@ We will use automation tools, such as a custom CLI or existing tools like Redux 
 #### Rationale
 Automation tools will help mitigate some trade-offs associated with our combined architecture by streamlining development processes, reducing boilerplate code, and ensuring consistency.
 
----
+***
 
 ## React Development Checklist
 
 ### Architectural Guidelines
-- **Use Atomic Design**: Decompose UI into small, focused, and reusable components following Atomic Design principles.
-- **Respect Recommended Architecture**: Adhere to the project's architecture guidelines for consistency and maintainability.
+
+* **Atomic Design:** Decompose the UI into small, reusable components following Atomic Design principles (Atoms, Molecules, Organisms, Templates, Pages). [Think in React](https://react.dev/learn/thinking-in-react)
+* **State Management:** Choose the appropriate state management solution based on project complexity:
+    * **Local component state:**  Use `useState` and `useReducer` for simple state within a component.
+    * **Lifting state up:** Manage state in a common ancestor component and pass it down as props.
+    * **Context API:** Share state across components without prop drilling for simpler cases.
+    * **External libraries:** Consider libraries like Redux, Zustand, Jotai, or MobX for complex state management needs.
+    * **Seperate the smart and dumb component.
+
+For more informations:
+- [react-managing-state](https://react.dev/learn/managing-state)
+- [redux](https://redux.js.org/)
+- [react-query](https://tanstack.com/query/v3)
+- [Jotai](https://jotai.org)
+- [Mobx](https://mobx.js.org)
+- [Zustand](https://zustand.docs.pmnd.rs/getting-started/introduction)
+- [xstate](https://xstate.js.org)
 
 ### Best Practices
-- **Follow Naming Conventions**: Ensure consistent naming for components, variables, and files.
-- **Follow Recommended Import Order**: Standard libraries, third-party libraries, alias imports, absolute imports, and relative imports.
-- **Verify Tool Installation**: Ensure all essential tools (eslint, prettier, jest, etc.) are installed and configured correctly.
-- **Prefer Functional Components**: Use functional components instead of class components for simplicity and readability.
-- **Maximize Stateless Components**: Use state sparingly and prefer stateless components whenever possible.
-- **Pure Components**: Ensure components are pure, with props as read-only and side effects handled outside the component.
-- **Side Effects**: Move all code with side effects (e.g., Ajax calls) out of render methods.
+
+* **Functional Components:** Utilize functional components with hooks for improved readability and conciseness.
+* **JSX Best Practices:**
+    * Use the `key` prop for efficient list rendering.
+    * Utilize fragment syntax (`<> </>)` to avoid unnecessary DOM elements.
+    * Optimize conditional rendering with techniques like short-circuit evaluation and ternary operators.
+* **Naming Conventions:** Adhere to consistent naming conventions for components, variables, functions, and files.
+* **Import Order:** Follow a consistent import order:
+    1. Standard libraries (e.g., `react`, `react-dom`)
+    2. Third-party libraries (e.g., `axios`, `lodash`)
+    3. Alias imports
+    4. Absolute imports
+    5. Relative imports
+* **Pure Components:** Strive for pure components where output is solely determined by props, avoiding side effects within the render function.
+* **Side Effects:** Handle side effects (e.g., API calls, subscriptions) using `useEffect` with proper cleanup.
+* **Avoid Prop Drilling:** Minimize prop drilling by using techniques like context API or state management libraries.
+* **Code Style Guide:**  Adopt a consistent code style guide (e.g., Airbnb, Standard) and enforce it with a linter.
+* **Linting and Formatting:** 
+    * Use ESLint with a chosen configuration for code quality.
+    * Use Prettier for consistent code formatting.
 
 ### Performance Optimization
-- **State Localization**: Prefer good design and localize states over default use of `useMemo` or `memo`.
-- **Memoize Functions**: Use `useCallback` to memoize functions and avoid unnecessary re-renders.
-- **Lazy Loading**: Implement lazy routes and lazy loading for conditional and heavy components to improve performance.
-- **Avoid Prop-Drilling**: Use context or state management libraries to avoid prop-drilling.
+
+* **State Localization:** Design components to minimize unnecessary re-renders by localizing state.
+* **Memoization:**
+    * Use `useMemo` to memoize expensive calculations.
+    * Use `useCallback` to memoize functions and prevent unnecessary re-creations.
+* **Lazy Loading:** Implement lazy loading for components and routes to improve initial load time.
+* **Virtualization:** Utilize virtualization techniques (e.g., `react-window`, `react-virtualized`) for large lists and datasets.
+* **Profiling:**  Use the React Profiler and browser DevTools to identify performance bottlenecks.
 
 #### Lazy evaluation
 
@@ -207,20 +239,42 @@ This lets React decide when and whether to call it.
 More information can be found [here](https://overreacted.io/react-as-a-ui-runtime/#lazyEvaluation).
 
 ### DOM and Security
-- **Avoid Imperative DOM API**: Do not use imperative DOM APIs; if needed, use `useRef`.
-- **Sanitize Dynamic HTML**: Purify dynamic HTML strings when using `dangerouslySetInnerHTML`.
-- **Avoid Deprecated Methods**: Do not use deprecated React methods. Always use the latest recommended approaches.
+* **Avoid Imperative DOM Manipulation:**  Minimize direct DOM manipulation. Use `useRef` when necessary.
+* **Sanitize Dynamic HTML:**  Sanitize any dynamic HTML content using libraries like DOMPurify to prevent XSS vulnerabilities.
+* **Content Security Policy (CSP):** Implement CSP to enhance security by defining allowed content sources.
+
+### Forms
+
+* **Native Form Handling:** Leverage built-in HTML5 form features and validation for basic form management.
+* **Controlled Components:**  Use controlled components with `useState` to manage form data and provide instant feedback.
+* **Validation:**
+    * **HTML5 Validation:** Utilize HTML5 attributes like `required`, `pattern`, and `type` for basic validation.
+    * **Displaying Errors:** Provide clear and informative error messages to users.
+* **Form Libraries:** For complex forms or to reduce boilerplate, consider using libraries like:
+    * **React Hook Form:** A lightweight and performant library for form management with a focus on developer experience.
+    * **Formik:** A popular library that provides a declarative way to build forms and handle validation.
+* **Accessibility:** Ensure forms are accessible by:
+    * **Labels and ARIA Attributes:**  Use labels and ARIA attributes to associate labels with form fields.
+    * **Keyboard Navigation:**  Ensure forms can be navigated and submitted using the keyboard.
+    * **Error Handling:** Provide clear visual and programmatic indications of errors for users with disabilities.
 
 ### Testing and Debugging
-- **Component Testing**: Write UI tests, W3C validation tests, and accessibility (a11y) tests for each component.
-- **Use DevTools**: Leverage React DevTools for debugging and performance profiling.
-- **Error Boundaries**: Set up error boundaries to gracefully handle component errors and display fallback UI.
+* **Component Testing:** Write comprehensive tests for components using libraries like React Testing Library and Jest.
+* **Testing Types:**
+    * **Unit Tests:** Test individual components and functions in isolation.
+    * **Integration Tests:** Test interactions between components. 1    
+    * **End-to-End (E2E) Tests:** Test the entire application flow.
+* **Debugging Techniques:** Utilize browser DevTools, `console.log`, breakpoints, and debugger statements for effective debugging.
+* **Error Boundaries:** Implement error boundaries to gracefully handle errors and prevent application crashes.
 
 ### Code Reusability
-- **HOC or Hooks**: Use Higher-Order Components (HOC) or hooks to reuse common logic.
+* **Higher-Order Components (HOCs):**  Use HOCs to enhance components with reusable logic.
+* **Custom Hooks:** Create custom hooks to extract and share reusable logic.
+* **Compound Components:**  Build compound components for creating flexible and reusable UI elements.
 
 ### Timers and Event Listeners
-- **Use Effect Cleanup**: Place `setTimeout`, `setInterval`, and `addEventListener` inside `useEffect` and ensure cleanup is performed.
+* **`useEffect` Cleanup:**  Ensure proper cleanup of timers (`setTimeout`, `setInterval`) and event listeners within `useEffect` to prevent memory leaks.
+* **`useEffect` Dependencies:**  Specify correct dependencies in `useEffect` to control when the effect runs and avoid infinite loops.
 
 ***
 
