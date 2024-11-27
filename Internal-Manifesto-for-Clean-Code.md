@@ -1,6 +1,8 @@
 # Trendy Toys Internal Manifesto for Clean Code
 
-## Development Language: JavaScript
+## Technologies Specifications
+
+### Development Language: JavaScript
 
 The "Trendy Toys" website is developed using JavaScript. It is the language most mastered by the development team, which will be beneficial:
 - To master the source code.
@@ -9,26 +11,26 @@ The "Trendy Toys" website is developed using JavaScript. It is the language most
 - To avoid security breaches.
 - As well as the presence of a good global community.
 
-## Programming Paradigms: Using Functional Programming
+### Programming Paradigms: Using Functional Programming
 
 * Functional programming is a declarative approach that is easy to comprehend. This enhances the application's readability and reduces the code's complexity.
 * Functional programming uses functions as building blocks and a unit of work. The code's modularity and reusability are enhanced by using higher-order functions, composition, pipe, and chaining.
 * Pure functions ensure that the code is testable and maintainable without any risk of modifying (mutating) or breaking the global state (no shared state).
 * By using functors, we can safely chain functions that can be applied to any type of value without any mutation or side effects.
 
-## UI Pages and Components: React JS
+### UI Pages and Components: React JS
 
 * React has excelled in managing displays with a pure, deterministic, and high-performance approach.
 * It outlines simple and declarative ways of doing things like hooks, HOC, lazy, and Suspense to improve code readability and execution performance.
 
-## Asynchronous Code: Generators with Async/Await
+### Asynchronous Code: Generators with Async/Await
 
 * Generators are functions that generate sequences of values, not all at once, but per request (next()).
 * Unlike standard functions, generators can suspend and resume their execution.
 * After a generator has generated a value, it suspends its execution without blocking the main thread and patiently waits for the next request.
 * We can combine generators and promises or async/await to deal with asynchronous tasks with the simplicity of synchronous code.
 
-## SAGE(S) Driven Design
+### SAGE(S) Driven Design
 
 SAGE(S) refers to Semantic, Accessible, Green, Easy, and Secure.
 
@@ -67,12 +69,12 @@ In order to make the code secure, keep these strategies in mind:
 * Defensive programming is a technique that helps to write code that is more resistant to bugs and vulnerabilities.
 * Continually checking security issues is necessary.
 
+---
+
 ## Architecture Decision Records (ADRs)
 
 1. [ADR-001: Use Combined Architectural Patterns](#adr-001-use-combined-architectural-patterns)
 2. [ADR-002: Automate Project Setup and Management](#adr-002-automate-project-setup-and-management)
-
----
 
 ### ADR-001: Use Combined Architectural Patterns
 
