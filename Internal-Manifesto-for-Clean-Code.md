@@ -156,7 +156,7 @@ Automation tools will help mitigate some trade-offs associated with our combined
     * **Lifting state up:** Manage state in a common ancestor component and pass it down as props.
     * **Context API:** Share state across components without prop drilling for simpler cases.
     * **External libraries:** Consider libraries like Redux, Zustand, Jotai, or MobX for complex state management needs.
-    * **Seperate the smart and dumb component.
+    * **Seperate the smart and dumb component**.
 
 For more informations:
 - [react-managing-state](https://react.dev/learn/managing-state)
